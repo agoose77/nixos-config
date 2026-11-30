@@ -9,6 +9,7 @@
       systemd-boot
       k3s
       nixos-activity
+      soci
     ];
 
     networking.hostName = "nixos";
