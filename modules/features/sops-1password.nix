@@ -17,6 +17,13 @@
       sops.environment = {
         PATH = lib.mkForce "/run/wrappers/bin"; # op read
       };
+
+      # Expose sops to user
+      # Allow user usage of sops to find the user key
+      home.sessionVariables = {
+        SOPS_AGE_SSH_PRIVATE_KEY_CMD = sshKeyCommand;
+      };
+      home.packages = [pkgs.sops];
     };
   };
 }
