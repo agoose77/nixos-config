@@ -7,7 +7,7 @@
     ...
   }: {
     devShells.default = pkgs.mkShell {
-      packages = [pkgs.sops];
+      packages = [pkgs.sops pkgs._1password-cli];
     };
   };
 }

@@ -19,13 +19,14 @@ cd nix-config
 nix --version
 export NIX_CONFIG="experimental-features = nix-command flakes"
 ```
-- Enter dev shell
+- Enter dev shell.
 ```bash
 nix develop .
 ```
+- Log in to the `op` CLI (required for HM activation in some cases)
 - (New hosts) Generate `id_ed25519` key and store in `/etc/ssh/ssh_host_ed25519.*` paths.
 - Commit the public key to the repo.
-- Run `sudo nixos-rebuild switch --flake .#$(hostname)`
+- Run `sudo nixos-rebuild switch --flake .#$(hostname)`. When prompted, provide the password.
 
 ## Usage
 
