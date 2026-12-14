@@ -119,7 +119,7 @@
     in {
       home-assistant = {
         environment.TZ = "Europe/London";
-        image = "ghcr.io/home-assistant/home-assistant:2026.11.0 "; # Warning: if the tag does not change, the image will not be updated
+        image = "ghcr.io/home-assistant/home-assistant:2026.12.2 "; # Warning: if the tag does not change, the image will not be updated
         extraOptions =
           [
             "--network=host"
