@@ -10,6 +10,7 @@
       stylix = {
         enable = true;
         polarity = "dark";
+        overlays.enable = false;
 
         base16Scheme =
           pkgs.fetchFromGitHub {
