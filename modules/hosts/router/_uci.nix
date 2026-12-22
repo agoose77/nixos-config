@@ -12,6 +12,14 @@
       ];
       settings = {
         system.system = [{notes._secret = "notes";}];
+
+        dhcp.host = [
+          {
+            name = "AngusElectricBlanket";
+            mac = [{_secret = "angus_electric_blanket_mac";}];
+            ip = "192.168.68.53";
+          }
+        ];
         network = {
           interface.loopback = {
             device = "lo";
