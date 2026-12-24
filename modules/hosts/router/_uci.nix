@@ -20,11 +20,6 @@
             ip = "192.168.68.53";
           }
           {
-            name = "AngusElectricBlanket";
-            mac = [{_secret = "angus_electric_blanket_mac";}];
-            ip = "192.168.68.53";
-          }
-          {
             name = "AngusOfficeLights";
             mac = [{_secret = "angus_office_lights_mac";}];
             ip = "192.168.68.59";
@@ -52,7 +47,7 @@
           {
             name = "KitchenCamera";
             ip = "192.168.68.93";
-            mac = [{_secret = "secret";}];
+            mac = [{_secret = "kitchen_camera_mac";}];
           }
           {
             name = "KitchenLights1";
@@ -81,7 +76,7 @@
           }
           {
             name = "NixOS";
-            mac = [{_secret = "nix_o_s_mac";}];
+            mac = [{_secret = "nixos_mac";}];
             ip = "192.168.68.75";
           }
           {
@@ -117,7 +112,7 @@
           {
             name = "Hass";
             ip = "192.168.68.63";
-            mac = [{_secret = "secret";}];
+            mac = [{_secret = "hass_mac";}];
           }
           {
             name = "HallwayCamera";
@@ -142,18 +137,17 @@
           {
             name = "ANNKE";
             ip = "192.168.68.176";
-            mac = [{_secret = "secret";}];
-            mac = [{_secret = "secret";}];
+            mac = [{_secret = "annke_mac";}];
           }
           {
             name = "Zappi";
             ip = "192.168.68.208";
-            mac = [{_secret = "secret";}];
+            mac = [{_secret = "zappi_mac";}];
           }
           {
             name = "Mu-so0164";
             ip = "192.168.68.127";
-            mac = [{_secret = "secret";}];
+            mac = [{_secret = "muso_0164_mac";}];
           }
           {
             name = "LivingRoomFrontLight";
