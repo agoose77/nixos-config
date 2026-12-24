@@ -19,6 +19,157 @@
             mac = [{_secret = "angus_electric_blanket_mac";}];
             ip = "192.168.68.53";
           }
+          {
+            name = "AngusElectricBlanket";
+            mac = [{_secret = "angus_electric_blanket_mac";}];
+            ip = "192.168.68.53";
+          }
+          {
+            name = "AngusOfficeLights";
+            mac = [{_secret = "angus_office_lights_mac";}];
+            ip = "192.168.68.59";
+          }
+          {
+            name = "ElliesElectricBlanket";
+            mac = [{_secret = "ellies_electric_blanket_mac";}];
+            ip = "192.168.68.74";
+          }
+          {
+            name = "ElliesOfficeLights";
+            mac = [{_secret = "ellies_office_lights_mac";}];
+            ip = "192.168.68.65";
+          }
+          {
+            name = "FrontDoorbell";
+            mac = [{_secret = "front_doorbell_mac";}];
+            ip = "192.168.68.56";
+          }
+          {
+            name = "HallwayLights";
+            mac = [{_secret = "hallway_lights_mac";}];
+            ip = "192.168.68.50";
+          }
+          {
+            name = "KitchenCamera";
+            ip = "192.168.68.93";
+            mac = [{_secret = "secret";}];
+          }
+          {
+            name = "KitchenLights1";
+            mac = [{_secret = "kitchen_lights_1_mac";}];
+            ip = "192.168.68.51";
+          }
+          {
+            name = "KitchenLights2";
+            mac = [{_secret = "kitchen_lights_2_mac";}];
+            ip = "192.168.68.80";
+          }
+          {
+            name = "LowerGuestRoomBlinds";
+            mac = [{_secret = "lower_guest_room_blinds_mac";}];
+            ip = "192.168.68.71";
+          }
+          {
+            name = "LowerGuestRoomLight";
+            mac = [{_secret = "lower_guest_room_light_mac";}];
+            ip = "192.168.68.58";
+          }
+          {
+            name = "LowerLandingLights";
+            mac = [{_secret = "lower_landing_lights_mac";}];
+            ip = "192.168.68.69";
+          }
+          {
+            name = "NixOS";
+            mac = [{_secret = "nix_o_s_mac";}];
+            ip = "192.168.68.75";
+          }
+          {
+            name = "OfficeDesk";
+            mac = [{_secret = "office_desk_mac";}];
+            ip = "192.168.68.60";
+          }
+          {
+            name = "Tado";
+            mac = [{_secret = "tado_mac";}];
+            ip = "192.168.68.81";
+          }
+          {
+            name = "MasterBedroomLight";
+            mac = [{_secret = "master_bedroom_light_mac";}];
+            ip = "192.168.68.73";
+          }
+          {
+            name = "UpperGuestRoomLight";
+            mac = [{_secret = "upper_guest_room_light_mac";}];
+            ip = "192.168.68.72";
+          }
+          {
+            name = "UpperLandingLights";
+            mac = [{_secret = "upper_landing_lights_mac";}];
+            ip = "192.168.68.78";
+          }
+          {
+            name = "WashingMachinePlug";
+            mac = [{_secret = "washing_machine_plug_mac";}];
+            ip = "192.168.68.62";
+          }
+          {
+            name = "Hass";
+            ip = "192.168.68.63";
+            mac = [{_secret = "secret";}];
+          }
+          {
+            name = "HallwayCamera";
+            mac = [{_secret = "hallway_camera_mac";}];
+            ip = "192.168.68.61";
+          }
+          {
+            name = "DogFlapCover";
+            mac = [{_secret = "dog_flap_cover_mac";}];
+            ip = "192.168.68.100";
+          }
+          {
+            name = "OctopusMini";
+            mac = [{_secret = "octopus_mini_mac";}];
+            ip = "192.168.68.86";
+          }
+          {
+            name = "Dishwasher";
+            mac = [{_secret = "dishwasher_mac";}];
+            ip = "192.168.68.87";
+          }
+          {
+            name = "ANNKE";
+            ip = "192.168.68.176";
+            mac = [{_secret = "secret";}];
+            mac = [{_secret = "secret";}];
+          }
+          {
+            name = "Zappi";
+            ip = "192.168.68.208";
+            mac = [{_secret = "secret";}];
+          }
+          {
+            name = "Mu-so0164";
+            ip = "192.168.68.127";
+            mac = [{_secret = "secret";}];
+          }
+          {
+            name = "LivingRoomFrontLight";
+            mac = [{_secret = "living_room_front_light_mac";}];
+            ip = "192.168.68.157";
+          }
+          {
+            name = "LivingRoomBackLight";
+            mac = [{_secret = "living_room_back_light_mac";}];
+            ip = "192.168.68.240";
+          }
+          {
+            name = "AreteTwo";
+            mac = [{_secret = "arete_two_mac";}];
+            ip = "192.168.68.195";
+          }
         ];
         network = {
           interface.loopback = {
