@@ -507,7 +507,7 @@
         # go2rtc interface
         "1984:1984"
       ];
-      image = "ghcr.io/blakeblackshear/frigate:0.18.0";
+      image = "ghcr.io/blakeblackshear/frigate:0.18.4";
       extraOptions = [
         "--device=/dev/bus/usb"
         "--device=/dev/dri"
