@@ -60,7 +60,7 @@
         environment = {
           VPN_SERVICE_PROVIDER = "windscribe";
           VPN_TYPE = "openvpn";
-          SERVER_REGIONS = "United Kingdom";
+          SERVER_CITIES = "London";
         };
 
         ports = [
