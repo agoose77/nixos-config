@@ -5,6 +5,12 @@
     ...
   }: let
     components = {
+      localthings = pkgs.fetchFromGitHub {
+        owner = "mbillow";
+        repo = "localthings";
+        tag = "v0.43.0";
+        hash = "sha256-AWDxsuzj+JcL7j9Q94Qn89Qp2+eLkMTTOP+hKW7Dcq0=";
+      };
       openwrt = pkgs.fetchFromGitHub {
         owner = "FaserF";
         repo = "ha-openwrt";
