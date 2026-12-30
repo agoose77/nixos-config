@@ -5,9 +5,9 @@
     lib,
     ...
   }: let
-    host = "router";
+    host = "access-point";
     profile = "glinet_gl-mt6000";
-    release = "25.12.6";
+    release = "25.12.7";
   in {
     packages = {
       # Define image build
@@ -50,7 +50,7 @@
         (import inputs.dewclaw {
           inherit pkgs;
           configuration = import ./_uci.nix {
-            inherit host;
+            inherit host lib;
           };
         }).targets.${
           host
