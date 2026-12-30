@@ -18,10 +18,73 @@
         "firewall"
         "luci"
         "rpcd"
+        "attendedsysupgrade"
+        "ubootenv"
       ];
+
       settings = {
+        # LuCI, over HTTPS with each device's existing self-signed cert
+        uhttpd = {
+          uhttpd.main = {
+            listen_http = lib.mkDefault [
+              "0.0.0.0:80"
+              "[::]:80"
+            ];
+            listen_https = lib.mkDefault [
+              "0.0.0.0:443"
+              "[::]:443"
+            ];
+            redirect_https = false;
+            home = "/www";
+            rfc1918_filter = true;
+            max_requests = 3;
+            max_connections = 100;
+            cert = "/etc/uhttpd.crt";
+            key = "/etc/uhttpd.key";
+            cgi_prefix = "/cgi-bin";
+            lua_prefix = "/cgi-bin/luci=/usr/lib/lua/luci/sgi/uhttpd.lua";
+            script_timeout = 60;
+            network_timeout = 30;
+            http_keepalive = 20;
+            tcp_keepalive = true;
+            ubus_prefix = "/ubus";
+          };
+          # only used if the cert above is ever regenerated
+          cert.defaults = {
+            days = 397;
+            key_type = "ec";
+            bits = 2048;
+            ec_curve = "P-256";
+            country = "ZZ";
+            state = "Somewhere";
+            location = "Unknown";
+            commonname = host;
+          };
+        };
+        dropbear.dropbear.main = {
+          enable = true;
+          # keys only; the root password is still the LuCI login
+          PasswordAuth = "on";
+          RootPasswordAuth = "on";
+          Port = 22;
+        };
+
         system = {
-          system = [{notes._secret = "notes";}];
+          system = [
+            {
+              notes._secret = "notes";
+              hostname = host;
+              timezone = "GMT0";
+              zonename = "UTC";
+              ttylogin = false;
+              log_size = 128;
+              urandom_seed = false;
+              # TODO: log_ip once server is back
+              log_proto = "udp";
+              conloglevel = 8;
+              cronloglevel = 7;
+            }
+          ];
           # upstream for the rest of the network
           timeserver.ntp = {
             server = map (i: "${toString i}.openwrt.pool.ntp.org") (lib.range 0 3);
@@ -62,6 +125,13 @@
               interface = "wan";
               ignore = true;
             };
+          };
+          odhcpd.odhcpd = {
+            leasefile = "/tmp/odhcpd.leases";
+            leasetrigger = "/usr/sbin/odhcpd-update";
+            loglevel = 4;
+            piodir = "/tmp/odhcpd-piodir";
+            hostsdir = "/tmp/hosts";
           };
         };
         wireless = {
