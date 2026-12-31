@@ -26,6 +26,69 @@
         "ubootenv"
       ];
       settings = {
+        wireless = {
+          wifi-device.radio0 = {
+            type = "mac80211";
+            path = "platform/soc/18000000.wifi";
+            band = "2g";
+            channel = "13";
+            htmode = "HE20";
+            cell_density = false;
+            country = "GB";
+            ldpc = false;
+          };
+          wifi-device.radio1 = {
+            type = "mac80211";
+            path = "platform/soc/18000000.wifi+1";
+            band = "5g";
+            channel = "157";
+            country = "GB";
+            cell_density = false;
+            htmode = "HE80";
+            short_gi_160 = false;
+            vht160 = false;
+          };
+          wifi-iface.wifinet1 = {
+            device = "radio1";
+            mode = "ap";
+            network = "lan";
+            encryption = "psk2";
+            ssid._secret = "ap_ssid";
+            key._secret = "ap_password";
+            ieee80211r = true;
+            ft_over_ds = false;
+            ft_psk_generate_local = true;
+            ieee80211k = true;
+          };
+          wifi-iface.wifinet2 = {
+            device = "radio0";
+            mode = "ap";
+            network = "lan";
+            ssid._secret = "ap_ssid";
+            encryption = "psk2";
+            key._secret = "ap_password";
+          };
+        };
+        sqm = {
+          queue.eth1 = {
+            enabled = true;
+            interface = "pppoe-wan";
+            download = 829440;
+            upload = 92160;
+            qdisc = "cake";
+            script = "piece_of_cake.qos";
+            linklayer = "ethernet";
+            use_mq = false;
+            debug_logging = false;
+            verbosity = 5;
+            overhead = 34;
+            linklayer_advanced = true;
+            tcMTU = 2047;
+            tcTSIZE = 128;
+            tcMPU = 68;
+            linklayer_adaption_mechanism = "default";
+          };
+        };
         system = {
           system = [
             {
@@ -298,7 +361,6 @@
               mtu6 = "1500";
             }
           ];
-
         };
       };
     };

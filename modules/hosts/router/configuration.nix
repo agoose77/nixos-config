@@ -7,7 +7,7 @@
   }: let
     host = "router";
     profile = "glinet_gl-mt6000";
-    release = "25.12.6";
+    release = "25.12.7";
   in {
     packages = {
       # Define image build
