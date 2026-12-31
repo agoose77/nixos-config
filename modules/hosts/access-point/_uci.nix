@@ -199,17 +199,17 @@
             device = "br-lan";
             proto = "static";
             ip6assign = "60";
-            gateway = routerIP;
-            dns = routerIP;
             ipaddr = ["${hostAddr}/24"];
             multipath = "off";
-            ports = ["eth1" "lan1" "lan2" "lan3" "lan4" "lan5"];
+            gateway = routerIP;
+            dns = [routerIP];
           };
           device = [
             {
               name = "br-lan";
-              ports = ["lan1" "lan2" "lan3" "lan4" "lan5"];
+              ports = ["eth1" "lan1" "lan2" "lan3" "lan4" "lan5"];
               type = "bridge";
+              stp = true;
             }
             {
               name = "phy0-ap0";
