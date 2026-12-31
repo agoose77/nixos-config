@@ -28,7 +28,6 @@
       ];
 
       settings = {
-        # LuCI, over HTTPS with each device's existing self-signed cert
         uhttpd = {
           uhttpd.main = {
             listen_http = lib.mkDefault [
@@ -54,7 +53,6 @@
             tcp_keepalive = true;
             ubus_prefix = "/ubus";
           };
-          # only used if the cert above is ever regenerated
           cert.defaults = {
             days = 397;
             key_type = "ec";
@@ -68,7 +66,6 @@
         };
         dropbear.dropbear.main = {
           enable = true;
-          # keys only; the root password is still the LuCI login
           PasswordAuth = "on";
           RootPasswordAuth = "on";
           Port = 22;
@@ -84,13 +81,11 @@
               ttylogin = false;
               log_size = 128;
               urandom_seed = false;
-              # TODO: log_ip once server is back
               log_proto = "udp";
               conloglevel = 8;
               cronloglevel = 7;
             }
           ];
-          # upstream for the rest of the network
           timeserver.ntp = {
             server = map (i: "${toString i}.openwrt.pool.ntp.org") (lib.range 0 3);
             enable_server = true;
