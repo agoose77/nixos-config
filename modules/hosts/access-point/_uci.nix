@@ -10,6 +10,11 @@
     sopsSecrets = ./secrets.yaml;
     deploy.host = hostAddr;
     users.root.hashedPasswordSecret = "hashed_root_password";
+
+    deploySteps = {
+      # dewclaw leaves the (world-readable) hash in /tmp
+      rootPassword.apply = lib.mkAfter "rm -f /tmp/root_hash";
+    };
     uci = {
       # Do not wipe this config if it already exists,
       # either because it's a pain to manage and/or it breaks things if we clobber it
