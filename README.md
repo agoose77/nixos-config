@@ -35,5 +35,8 @@ nix develop .
     - If you're still on a live installation medium, run `nixos-install --flake
       .#hostname` instead, and reboot.
 
+## OpenWRT
+OpenWRT configuration is implemented as a perSystem entry into packages. Running `nix build .#access-point-deploy` builds the configuration, whilst `nix build .#access-point-image` builds the sysupgrade image.
+
 ## Secret Management
 This setup uses `sops` for secret management. Individual host keys can decrypt host-permitted secrets. To support editing of all secrets, the _user_ credentials (derived from a personal SSH key) must be stored in `~/.config/sops/age/keys.txt`.
